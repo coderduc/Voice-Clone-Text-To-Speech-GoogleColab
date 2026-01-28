@@ -1,1 +1,32 @@
 
+# @title Install VibeVoice
+
+%cd /content/
+
+
+# !git clone https://github.com/microsoft/VibeVoice.git
+# Download colab.py
+# %cd /content/VibeVoice/demo
+# !wget https://raw.githubusercontent.com/NeuralFalconYT/VibeVoice/refs/heads/main/demo/colab.py
+
+
+# (Optional) If you experience compatibility issues with the latest version, you can use a pinned fork instead:
+!git clone https://github.com/NeuralFalconYT/VibeVoice.git
+
+
+
+%cd /content/VibeVoice/
+!pip install -e .
+# !pip install pydub>=0.25.1
+
+from IPython.display import clear_output
+clear_output()
+
+
+
+#@title Run Official Gradio UI
+# !python /content/VibeVoice/demo/gradio_demo.py --model_path "microsoft/VibeVoice-1.5B" --inference_steps 10 --share
+
+
+#@title Run VibeVoice Podcast
+!python /content/VibeVoice/demo/colab.py --model_path microsoft/VibeVoice-1.5B --inference_steps 10 --debug --share
